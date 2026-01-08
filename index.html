@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | I Made Suliana</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+  --bg: #f4f6f8;
+  --text: #1f2937;
+  --card: #ffffff;
+  --primary: #2563eb;
+  --secondary: #64748b;
+  --overlay: rgba(0, 0, 0, 0.8);
+}
+
+body.dark {
+  --bg: #0f172a;
+  --text: #e5e7eb;
+  --card: #1e293b;
+  --primary: #38bdf8;
+  --secondary: #94a3b8;
+  --overlay: rgba(0, 0, 0, 0.9);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+  line-height: 1.6;
+}
+
+/* ===== TIMELINE ===== */
+.timeline {
+  position: relative;
+  padding-left: 30px;
+  border-left: 2px solid var(--primary);
+  margin-top: 10px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 5px;
+  width: 12px;
+  height: 12px;
+  background: var(--primary);
+  border-radius: 50%;
+  border: 3px solid var(--card);
+}
+
+.timeline-date {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.timeline-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.timeline-subtitle {
+  font-size: 14px;
+  color: var(--secondary);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+/* ===== HEADER ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary);
+}
+
+.name {
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid var(--primary);
+  animation: typing 3s steps(20) forwards, blink 0.7s infinite;
+  max-width: 240px;
+}
+
+@keyframes typing { from { max-width: 0; } to { max-width: 240px; } }
+@keyframes blink { 50% { border-color: transparent; } }
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.btn {
+  padding: 8px 16px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover { opacity: 0.9; transform: scale(1.05); }
+
+.dark-toggle {
+  cursor: pointer;
+  font-size: 20px;
+  background: none;
+  border: none;
+  color: var(--text);
+}
+
+/* ===== SECTION & CARDS ===== */
+section {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Container utama skill agar bisa di-scroll ke samping */
+.skill-wrapper {
+  display: flex;
+  overflow-x: auto; /* Mengaktifkan scroll horizontal */
+  gap: 15px;
+  padding: 10px 5px 20px 5px;
+  scrollbar-width: thin; /* Untuk Firefox */
+  scrollbar-color: var(--primary) transparent;
+}
+
+/* Menghilangkan scrollbar di Chrome/Safari agar terlihat bersih */
+.skill-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+.skill-wrapper::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+/* Kotak Skill yang berderet ke samping */
+.box-skill {
+  flex: 0 0 auto; /* Mencegah kotak menyusut, tetap pada ukuran aslinya */
+  background: var(--card); /* Bisa diubah ke var(--bg) jika ingin kontras */
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  padding: 15px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+  min-width: 100px;
+}
+
+.box-skill:hover {
+  transform: translateY(-5px);
+  background: var(--primary);
+  color: #fff;
+}
+
+.box-skill img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.box-skill p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===== SKILL BOX ===== */
+.box {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 20px 10px;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.box img { width: 50px; height: 50px; object-fit: contain; margin-bottom: 12px; }
+
+/* ===== PROJECT BOX (CLICKABLE) ===== */
+.project-box {
+  background: var(--primary);
+  color: #fff;
+  padding: 25px 15px;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-box:hover {
+  transform: translateY(-5px);
+  filter: brightness(1.1);
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+}
+
+.project-box i { font-size: 24px; }
+
+/* ===== MODAL SYSTEM ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--overlay);
+  overflow-y: auto;
+  padding: 40px 20px;
+}
+
+.modal-content {
+  background: var(--card);
+  margin: auto;
+  padding: 25px;
+  border-radius: 16px;
+  max-width: 700px;
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.modal-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.modal-gallery img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.modal-gallery img:hover { transform: scale(1.03); }
+
+/* ===== CONTACT & FOOTER ===== */
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+/* Container Grid Utama */
+.grid {
+  display: grid;
+  /* Di Desktop: Otomatis membagi kolom berdasarkan lebar box (min 150px) */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+/* Styling Box Proyek */
+.project-box {
+  background: var(--primary);
+  color: #fff;
+  padding: 30px 15px;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.project-box:hover {
+  transform: translateY(-8px);
+  filter: brightness(1.1);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.project-box i {
+  font-size: 28px;
+}
+
+.project-box span {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+/* ===== BREAKPOINT KHUSUS MOBILE (HP) ===== */
+@media (max-width: 600px) {
+  .grid {
+    /* Paksa menjadi 2 kolom sejajar, tidak tertumpuk kebawah */
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 12px; /* Jarak lebih rapat untuk layar kecil */
+  }
+
+  .project-box {
+    padding: 20px 10px; /* Perkecil padding agar hemat ruang */
+  }
+
+  .project-box i {
+    font-size: 22px; /* Perkecil ikon sedikit */
+  }
+
+  .project-box span {
+    font-size: 13px; /* Perkecil teks agar tidak overflow */
+  }
+}
+.contact-item:hover { background: var(--primary); color: #fff; }
+
+footer { text-align: center; padding: 40px 20px; font-size: 14px; color: var(--secondary); }
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .modal-content { width: 95%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="left">
+    <img src="assets/profile.jpg" class="profile" alt="Foto Profil I Made Suliana">
+    <div class="name">I Made Suliana</div>
+  </div>
+  <div class="right">
+    <a href="CV_I_MADE_SULIANA.pdf" class="btn" download="CV_I_MADE_SULIANA.pdf">
+        CV <i class="fas fa-download"></i>
+    </a>
+    <button class="dark-toggle" id="themeBtn" onclick="toggleDark()">🌙</button>
+  </div>
+</header>
+
+<section>
+
+  <div class="card">
+    <h2><i class="fas fa-user-circle"></i> Tentang Saya</h2>
+    <p>
+      Halo! Saya mahasiswa IT di <strong>Universitas Sari Mulia</strong> yang punya ketertarikan besar di dunia <em>web development</em> dan sistem informasi. Buat saya, koding bukan cuma soal bikin aplikasi jalan, tapi gimana caranya merangkai baris kode jadi solusi digital yang rapi, responsif, dan nyaman pas dipakai.
+    </p>
+    <br>
+    <p>
+      Fokus utama saya sekarang adalah mendalami ekosistem pengembangan web modern. Saya percaya kalau teknologi itu geraknya cepat banget, makanya saya selalu haus buat mengeksplorasi hal-hal baru—mulai dari optimasi performa backend sampai urusan <em>user experience</em> yang bikin betah pengguna.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2><i class="fas fa-graduation-cap"></i> Pendidikan</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-date">2023 - Sekarang</span>
+        <div class="timeline-title">S1 Teknologi Informasi</div>
+        <div class="timeline-subtitle">Universitas Sari Mulia</div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-date">2021 - 2023</span>
+        <div class="timeline-title">SMA/SMK Sederajat</div>
+        <div class="timeline-subtitle">SMA Negeri 1 Batu Ampar</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><i class="fas fa-code"></i> Keahlian</h2>
+    <div class="skill-wrapper">
+      <div class="box-skill"><img src="assets/html.jpg"><p>HTML</p></div>
+      <div class="box-skill"><img src="assets/css.jpg"><p>CSS</p></div>
+      <div class="box-skill"><img src="assets/js.jpg"><p>JavaScript</p></div>
+      <div class="box-skill"><img src="assets/php.jpg"><p>PHP</p></div>
+      <div class="box-skill"><img src="assets/flutter.jpg"><p>Flutter</p></div>
+      <div class="box-skill"><img src="assets/mysql.jpg"><p>MySQL</p></div>
+      <div class="box-skill"><img src="assets/office.jpg"><p>Ms.Office</p></div>
+      <div class="box-skill"><img src="assets/capcut.jpg"><p>CapCut</p></div>
+      <div class="box-skill"><img src="assets/canva.jpg"><p>Canva</p></div>
+    </div>
+</div>
+
+ <div class="card">
+  <h2><i class="fas fa-laptop-code"></i> Proyek Terbaru</h2>
+  <p style="margin-bottom: 15px; font-size: 14px; color: var(--secondary);">Klik judul proyek untuk melihat detail foto.</p>
+  
+  <div class="grid">
+    <div class="project-box" onclick="openModal('modal-event')">
+      <i class="fas fa-globe"></i>
+      <span>Website</span>
+    </div>
+
+    <div class="project-box" onclick="openModal('modal-flutter')">
+      <i class="fas fa-mobile-alt"></i>
+      <span>Aplikasi Flutter</span>
+    </div>
+
+    <div class="project-box" onclick="openModal('modal-3d')" style="background: linear-gradient(45deg, #2563eb, #7c3aed);">
+      <i class="fas fa-cube"></i>
+      <span>Animasi 3D</span>
+    </div>
+
+    <div class="project-box" onclick="openModal('modal-figma')" style="background: linear-gradient(45deg, #f24e1e, #a259ff);">
+      <i class="fab fa-figma"></i>
+      <span>Desain Figma</span>
+    </div>
+  </div>
+</div>
+
+  <div class="card">
+    <h2><i class="fas fa-envelope"></i> Hubungi Saya</h2>
+    <div class="contact-list">
+      <a href="https://instagram.com/madesuliana__" target="_blank" class="contact-item"><i class="fab fa-instagram"></i> Instagram</a>
+      <a href="https://facebook.com/I Made Suliana" target="_blank" class="contact-item"><i class="fab fa-facebook"></i> Facebook</a>
+      <a href="https://twitter.com/made_suliana" target="_blank" class="contact-item"><i class="fab fa-x-twitter"></i> Twitter</a>
+      <a href="https://github.com/Made1231" target="_blank" class="contact-item"><i class="fab fa-github"></i> GitHub</a>
+      <a href="mailto:sulianamade@gmail.com" class="contact-item"><i class="fas fa-envelope"></i> Email</a>
+      <a href="https://wa.me/082262250113" target="_blank" class="contact-item"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+  </div>
+
+</section>
+
+<div id="modal-event" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal('modal-event')">&times;</span>
+    <h3 id="modal-title">Gallery: Website</h3>
+    <div class="modal-gallery">
+      <img src="assets/web-1.jpg" alt="Foto 1">
+      <img src="assets/web-2.jpg" alt="Foto 2">
+      <img src="assets/web-3.jpg" alt="Foto 3">
+      <img src="assets/web-4.jpg" alt="Foto 4">
+      <img src="assets/web-5.jpg" alt="Foto 5">
+      <img src="assets/web-6.jpg" alt="Foto 6">
+    </div>
+  </div>
+</div>
+
+<div id="modal-flutter" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal('modal-flutter')">&times;</span>
+    <h3>Gallery: Aplikasi Flutter</h3>
+    <div class="modal-gallery">
+      <img src="assets/apk2.jpg" alt="Foto 2">
+       <img src="assets/apk3.jpg" alt="Foto 3">
+       <img src="assets/apk1.jpg" alt="Foto 1">
+        <img src="assets/apk4.jpg" alt="Foto 4">
+         <img src="assets/apk5.jpg" alt="Foto 5">
+    </div>
+  </div>
+</div>
+
+<div id="modal-3d" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal('modal-3d')">&times;</span>
+    <h3><i class="fas fa-cube"></i> Gallery: Animasi 3D</h3>
+    <div class="modal-gallery">
+      <img src="assets/an-1.jpg" alt="Render 3D 1">
+      <img src="assets/an-2.jpg" alt="Render 3D 2">
+      <img src="assets/an-3.jpg" alt="Render 3D 3">
+      <img src="assets/an-4.jpg" alt="Render 3D 4">
+    </div>
+  </div>
+</div>
+
+<div id="modal-figma" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal('modal-figma')">&times;</span>
+    <h3><i class="fab fa-figma"></i> Gallery: UI/UX Design</h3>
+    <p style="font-size: 14px; margin-bottom: 15px; color: var(--secondary);">Kumpulan desain antarmuka (UI) yang saya rancang menggunakan Figma.</p>
+    <div class="modal-gallery">
+      <img src="assets/fg1.jpg" alt="Design 1">
+      <img src="assets/fg2.jpg" alt="Design 2">
+      <img src="assets/fg3.jpg" alt="Design 3">
+      <img src="assets/fg4.jpg" alt="Design 4">
+      <img src="assets/fg5.jpg" alt="Design 5">
+    </div>
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="https://www.figma.com/proto/ypv74DkB26EwizpDaT5a9y/tugas-ECM?node-id=1-2&p=f&t=0fJacRigQVfKHv2z-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=1%3A2" target="_blank" class="btn" style="background: #a259ff;">Lihat di Figma <i class="fab fa-figma"></i></a>
+    </div>
+  </div>
+</div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 I Made Suliana • Digital Portfolio</p>
+</footer>
+
+<script>
+// Fungsi Dark Mode
+function toggleDark() {
+  const body = document.body;
+  const btn = document.getElementById("themeBtn");
+  body.classList.toggle("dark");
+  btn.innerText = body.classList.contains("dark") ? "☀️" : "🌙";
+}
+
+// Fungsi Modal
+function openModal(modalId) {
+  document.getElementById(modalId).style.display = "block";
+  document.body.style.overflow = "hidden"; // Agar tidak bisa di-scroll saat modal buka
+}
+
+function closeModal(modalId) {
+  document.getElementById(modalId).style.display = "none";
+  document.body.style.overflow = "auto";
+}
+
+// Tutup modal jika user klik di luar area gambar
+window.onclick = function(event) {
+  if (event.target.className === 'modal') {
+    event.target.style.display = "none";
+    document.body.style.overflow = "auto";
+  }
+}
+</script>
+
+</body>
+</html>
